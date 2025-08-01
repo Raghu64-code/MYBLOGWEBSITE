@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="/">My Awesome Blog</a></h1>
+            <nav>
+                <a href="/login" class="btn">Login</a>
+                <a href="/register" class="btn">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <% if (error && error.length > 0) { %>
+            <div class="flash-message error"><%= error %></div>
+        <% } %>
+        <% if (success && success.length > 0) { %>
+            <div class="flash-message success"><%= success %></div>
+        <% } %>
+        
+        <form action="/register" method="POST">
+            <h2>Register</h2>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+</body>
+</html>

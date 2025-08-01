@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= post.title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="/">My Awesome Blog</a></h1>
+            <nav>
+                <% if (currentUser) { %>
+                    <span>Welcome, <%= currentUser.username %>!</span>
+                    <a href="/blog/new" class="btn">Create Post</a>
+                    <a href="/logout">Logout</a>
+                <% } else { %>
+                    <a href="/login" class="btn">Login</a>
+                    <a href="/register" class="btn">Register</a>
+                <% } %>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <div class="blog-post-full">
+            <h2><%= post.title %></h2>
+            <% if (post.image) { %>
+                <img src="<%= post.image %>" alt="<%= post.title %>" style="max-width: 100%; height: auto;">
+            <% } %>
+            <p class="post-meta">By: <%= post.author.username %> on <%= post.createdAt.toLocaleDateString() %></p>
+            <p><%= post.description %></p>
+            <hr>
+            <p><%= post.content %></p>
+            
+            <% if (currentUser && post.author.id.equals(currentUser._id)) { %>
+                <div class="post-actions">
+                    <a href="/blog/<%= post._id %>/edit" class="btn">Edit</a>
+                    <form action="/blog/<%= post._id %>?_method=DELETE" method="POST" style="display: inline;">
+                        <button type="submit" class="btn">Delete</button>
+                    </form>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

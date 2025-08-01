@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Website</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="/">My Awesome Blog</a></h1>
+            <nav>
+                <% if (currentUser) { %>
+                    <span>Welcome, <%= currentUser.username %>!</span>
+                    <a href="/blog/new" class="btn">Create Post</a>
+                    <a href="/logout">Logout</a>
+                <% } else { %>
+                    <a href="/login" class="btn">Login</a>
+                    <a href="/register" class="btn">Register</a>
+                <% } %>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <% if (error && error.length > 0) { %>
+            <div class="flash-message error"><%= error %></div>
+        <% } %>
+        <% if (success && success.length > 0) { %>
+            <div class="flash-message success"><%= success %></div>
+        <% } %>
+        
+        <h2>All Blog Posts</h2>
+        <div class="blog-posts">
+            <% posts.forEach(post => { %>
+                <div class="post-card">
+                    <% if (post.image) { %>
+                        <img src="<%= post.image %>" alt="<%= post.title %>">
+                    <% } %>
+                    <div class="post-card-content">
+                        <h2><a href="/blog/<%= post._id %>"><%= post.title %></a></h2>
+                        <p><%= post.description %></p>
+                        <div class="post-card-footer">
+                            <span>By: <%= post.author.username %></span>
+                            <span><%= post.createdAt.toLocaleDateString() %></span>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</body>
+</html>

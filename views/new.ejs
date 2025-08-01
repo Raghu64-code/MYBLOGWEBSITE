@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="/">My Awesome Blog</a></h1>
+            <nav>
+                <% if (currentUser) { %>
+                    <span>Welcome, <%= currentUser.username %>!</span>
+                    <a href="/blog/new" class="btn">Create Post</a>
+                    <a href="/logout">Logout</a>
+                <% } else { %>
+                    <a href="/login" class="btn">Login</a>
+                    <a href="/register" class="btn">Register</a>
+                <% } %>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <% if (error && error.length > 0) { %>
+            <div class="flash-message error"><%= error %></div>
+        <% } %>
+        <% if (success && success.length > 0) { %>
+            <div class="flash-message success"><%= success %></div>
+        <% } %>
+
+        <form action="/blog" method="POST" enctype="multipart/form-data">
+            <h2>Create New Post</h2>
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Short Description</label>
+                <textarea id="description" name="description" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="content">Content</label>
+                <textarea id="content" name="content" rows="10" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="image">Image</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
